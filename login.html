@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remember Me</title>
+    <style>
+      section {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        grid-template-rows: auto 1fr;
+      }
+      form {
+        min-height: 300px;
+        max-width: 400px;
+        width: 100%;
+        background-color: rgb(230, 230, 230);
+        padding: 1rem;
+        /* margin-top: 5rem; */
+        display: grid;
+        align-content: space-evenly;
+        border-radius: 8px;
+        font-weight: bold;
+        gap: 1rem;
+      }
+      form .card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.5rem;
+      }
+      .action {
+        display: flex;
+        justify-content: space-evenly; /* spreads checkbox & button */
+        align-items: center;
+        gap: 1rem;
+      }
+      input,
+      button {
+        padding: 0.5rem;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      button {
+        background-color: #333;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      button:hover {
+        background-color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <div
+          style="
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            gap: 2rem;
+          "
+        >
+          <p id="welcom"></p>
+          <button id="clearbtn" style="display: none">Clear Remember Me</button>
+        </div>
+        <form id="login">
+          <div class="card">
+            <label for="Email1" class="label">Email address</label>
+            <input type="email" id="Email1" name="email" required />
+          </div>
+          <div class="card">
+            <label for="Password1">Password</label>
+            <input type="password" class="label" id="Password1" required />
+          </div>
+          <div class="card action">
+            <div class="check">
+              <input type="checkbox" name="remember" id="Check1" />
+              <label for="Check1"> Remember Me</label>
+            </div>
+            <button type="submit">Submit</button>
+          </div>
+        </form>
+      </section>
+      <p id="welcom"></p>
+      <button id="clearbtn" style="display: none">Clear Remember Me</button>
+    </main>
+    <script>
+      const email = document.getElementById("Email1");
+      const remenber = document.getElementById("Check1");
+      const clearbtn = document.getElementById("clearbtn");
+      const form = document.getElementById("login");
+      const welcom = document.getElementById("welcom");
+      const password = document.getElementById("Password1");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const jsmail = email.value;
+        if (remenber.checked) {
+          localStorage.setItem("email", jsmail);
+          welcom.textContent = `Welcom Back, ${jsmail} `;
+          clearbtn.style.display = "inline-block";
+          email.value = "";
+          password.value = "";
+        } else {
+          localStorage.removeItem("email");
+          welcom.textContent = "";
+          email.value = "";
+          password.value = "";
+          clearbtn.style.display = "none";
+        }
+        // console.log("Form submitted with email:", jsmail);
+      });
+
+      clearbtn.addEventListener("click", () => {
+        localStorage.removeItem("email");
+        welcom.textContent = "";
+        remenber.checked = false;
+        clearbtn.style.display = "none";
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const savedmail = localStorage.getItem("email");
+        if (savedmail) {
+          email.value = savedmail;
+          remenber.checked = true;
+          welcom.textContent = `Welcom Back, ${savedmail}`;
+          clearbtn.style.display = "inlin-block";
+        }
+      });
+    </script>
+  </body>
+</html>
